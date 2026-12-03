@@ -1041,6 +1041,46 @@
   color: var(--neutral-text-subtle);
 }
 
+/* Label + optional info icon on one line. */
+.cds-label-row {
+  display: flex;
+  align-items: center;
+  gap: var(--core-space-1);
+}
+
+.cds-label-info {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--core-size-icon-sm);
+  height: var(--core-size-icon-sm);
+  padding: var(--core-space-0);
+  border: none;
+  border-radius: var(--core-radius-full, 999px);
+  background: transparent;
+  color: var(--neutral-text-subtle);
+  font-size: var(--typography-font-size-xs);
+  cursor: help;
+}
+
+/* Field info text can be a sentence: let the tooltip wrap instead of
+   truncating it with an ellipsis. */
+.cds-label-row .cds-tooltip {
+  width: max-content;
+  white-space: normal;
+  overflow: visible;
+  text-overflow: clip;
+}
+
+.cds-label-info:hover {
+  color: var(--brand-text-primary-default);
+}
+
+.cds-label-info:focus-visible {
+  outline: var(--core-focusRing-width) solid var(--cds-focus-color);
+  outline-offset: 2px;
+}
+
 .cds-hint {
   font-size: var(--typography-body-xs-size);
   line-height: var(--typography-body-xs-relaxed-line-height);
@@ -4946,6 +4986,42 @@
   border-top: 1px solid var(--neutral-border-light);
 }
 
+/* ---------- Inline message ---------- */
+/* Reflows at 400% zoom (WCAG 1.4.10): never wider than its container, long
+   text wraps under itself, and the icon stays on the first line. */
+.cds-inline-message {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: var(--core-space-1);
+  max-width: 100%;
+  min-width: 0;
+  font-weight: var(--typography-font-weight-medium);
+  font-size: var(--typography-body-md-size);
+  line-height: var(--typography-body-md-line-height);
+}
+
+/* Icon box: icon-sm wide, one text line high, so it centres on line 1. */
+.cds-inline-message__icon {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--core-size-icon-sm);
+  height: var(--typography-body-md-line-height);
+  font-size: var(--typography-body-md-size);
+}
+
+.cds-inline-message__text {
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+
+.cds-inline-message--error { color: var(--semantics-critical-text); }
+.cds-inline-message--verification { color: var(--semantics-highlight-text); }
+.cds-inline-message--success { color: var(--semantics-success-text); }
+.cds-inline-message--info { color: var(--neutral-text-subtle); }
+.cds-inline-message--warning { color: var(--semantics-warning-text); }
+
 /* ---------- Data Table (sortable) ---------- */
 .cds-th-sortable {
   display: flex;
@@ -5998,7 +6074,7 @@
   line-height: var(--typography-body-md-line-height);
   font-weight: var(--typography-font-weight-bold);
   color: var(--neutral-text-default);
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
 }
 
 .cds-account-option {

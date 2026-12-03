@@ -6,7 +6,7 @@ import { AnatomySection } from "../AnatomySection";
 import { AttachmentAnatomyFull, CheckboxRadioAnatomyFull, DatePickerAnatomyFull, InputIconAnatomyFull } from "../LegacyAnatomyTables";
 import { TextareaAnatomy } from "../TextareaAnatomy";
 import { SwitchAnatomy, SWITCH_CELL_STYLE } from "../SwitchAnatomy";
-import { SelectAnatomy, BankFieldsAnatomy, InputGroupAnatomy } from "../SectionAnatomies";
+import { SelectAnatomy, BankFieldsAnatomy, InputGroupAnatomy, InputLabelInfoAnatomy } from "../SectionAnatomies";
 import { InputAnatomy } from "../SectionAnatomies";
 import { CalendarAnatomy } from "../SectionAnatomies";
 import { SliderAnatomy } from "../SectionAnatomies";
@@ -34,6 +34,8 @@ const usStates = [
   { value: "fl", label: "Florida" },
   { value: "wa", label: "Washington" },
 ];
+
+const ROUTING_INFO = "Your 9-digit bank routing number, printed at the bottom left of a check.";
 
 export default function Forms({ embedded = false }: { embedded?: boolean }) {
   const [on, setOn] = useState(true);
@@ -588,6 +590,42 @@ export default function Forms({ embedded = false }: { embedded?: boolean }) {
         </div>
         </div>
       )
+    },
+    {
+      id: "07b",
+      anchorId: "input-label-info",
+      title: "Input with label info",
+      content: (
+        <div className="site-panel site-panel--flush site-panel--demo">
+          <AnatomySection
+            anatomy={<InputLabelInfoAnatomy />}
+            demo={
+          <Preview showModeToggle>
+              <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(180px, 1fr))", gap: 16, width: "100%" }}>
+                <div className="force-default">
+                  <Field label="Default" info={ROUTING_INFO}>{(p) => <Input {...p} placeholder="021000021" />}</Field>
+                </div>
+                <div className="force-hover">
+                  <Field label="Hover" info={ROUTING_INFO}>{(p) => <Input {...p} placeholder="021000021" />}</Field>
+                </div>
+                <div className="force-focus">
+                  <Field label="Focus" info={ROUTING_INFO}>{(p) => <Input {...p} placeholder="021000021" />}</Field>
+                </div>
+                <div className="force-filled">
+                  <Field label="Filled" info={ROUTING_INFO}>{(p) => <Input {...p} defaultValue="021000021" />}</Field>
+                </div>
+                <div className="force-error">
+                  <Field label="With error" info={ROUTING_INFO} error="Enter a 9-digit routing number">{(p) => <Input {...p} defaultValue="12345" />}</Field>
+                </div>
+                <div className="force-disabled">
+                  <Field label="Disabled" info={ROUTING_INFO}>{(p) => <Input {...p} disabled placeholder="Locked" />}</Field>
+                </div>
+              </div>
+            </Preview>
+            }
+          />
+        </div>
+      ),
     },
     {
       id: "13",

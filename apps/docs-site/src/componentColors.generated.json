@@ -3673,6 +3673,15 @@
   {
    "variant": "Base",
    "state": "Default",
+   "part": "cell",
+   "property": "color",
+   "token": "neutral-text-default",
+   "mode": "both",
+   "mix": false
+  },
+  {
+   "variant": "Base",
+   "state": "Default",
    "part": "container",
    "property": "background",
    "token": "neutral-surface-layer-01",
@@ -3762,10 +3771,46 @@
   },
   {
    "variant": "Base",
+   "state": "Hover",
+   "part": "title",
+   "property": "background",
+   "token": "neutral-surface-layer-02",
+   "mode": "both",
+   "mix": false
+  },
+  {
+   "variant": "Base",
+   "state": "Focus",
+   "part": "cell",
+   "property": "outline",
+   "token": "brand-border-primary-focus",
+   "mode": "both",
+   "mix": false
+  },
+  {
+   "variant": "Base",
    "state": "Focus",
    "part": "day",
    "property": "outline",
    "token": "brand-border-primary-focus",
+   "mode": "both",
+   "mix": false
+  },
+  {
+   "variant": "Base",
+   "state": "Selected",
+   "part": "cell",
+   "property": "background",
+   "token": "brand-background-primary-strong",
+   "mode": "both",
+   "mix": false
+  },
+  {
+   "variant": "Base",
+   "state": "Selected",
+   "part": "cell",
+   "property": "color",
+   "token": "brand-text-primary-oncolor",
    "mode": "both",
    "mix": false
   },
@@ -3847,6 +3892,60 @@
    "part": "day",
    "property": "color",
    "token": "neutral-text-subtle",
+   "mode": "both",
+   "mix": false
+  },
+  {
+   "variant": "today",
+   "state": "Default",
+   "part": "cell",
+   "property": "box-shadow",
+   "token": "brand-border-primary-default",
+   "mode": "both",
+   "mix": false
+  },
+  {
+   "variant": "today",
+   "state": "Default",
+   "part": "cell",
+   "property": "color",
+   "token": "brand-text-primary-default",
+   "mode": "both",
+   "mix": false
+  },
+  {
+   "variant": "today",
+   "state": "Default",
+   "part": "day",
+   "property": "box-shadow",
+   "token": "brand-border-primary-default",
+   "mode": "both",
+   "mix": false
+  },
+  {
+   "variant": "today",
+   "state": "Default",
+   "part": "day",
+   "property": "color",
+   "token": "brand-text-primary-default",
+   "mode": "both",
+   "mix": false
+  },
+  {
+   "variant": "today",
+   "state": "Disabled",
+   "part": "day",
+   "property": "box-shadow",
+   "token": "semantics-disabled-border",
+   "mode": "both",
+   "mix": false
+  },
+  {
+   "variant": "today",
+   "state": "Disabled",
+   "part": "day",
+   "property": "color",
+   "token": "semantics-disabled-text",
    "mode": "both",
    "mix": false
   }
@@ -4732,6 +4831,15 @@
   {
    "variant": "Base",
    "state": "Default",
+   "part": "cell",
+   "property": "color",
+   "token": "neutral-text-default",
+   "mode": "both",
+   "mix": false
+  },
+  {
+   "variant": "Base",
+   "state": "Default",
    "part": "container",
    "property": "background",
    "token": "neutral-surface-layer-01",
@@ -4821,10 +4929,46 @@
   },
   {
    "variant": "Base",
+   "state": "Hover",
+   "part": "title",
+   "property": "background",
+   "token": "neutral-surface-layer-02",
+   "mode": "both",
+   "mix": false
+  },
+  {
+   "variant": "Base",
+   "state": "Focus",
+   "part": "cell",
+   "property": "outline",
+   "token": "brand-border-primary-focus",
+   "mode": "both",
+   "mix": false
+  },
+  {
+   "variant": "Base",
    "state": "Focus",
    "part": "day",
    "property": "outline",
    "token": "brand-border-primary-focus",
+   "mode": "both",
+   "mix": false
+  },
+  {
+   "variant": "Base",
+   "state": "Selected",
+   "part": "cell",
+   "property": "background",
+   "token": "brand-background-primary-strong",
+   "mode": "both",
+   "mix": false
+  },
+  {
+   "variant": "Base",
+   "state": "Selected",
+   "part": "cell",
+   "property": "color",
+   "token": "brand-text-primary-oncolor",
    "mode": "both",
    "mix": false
   },
@@ -4906,6 +5050,60 @@
    "part": "day",
    "property": "color",
    "token": "neutral-text-subtle",
+   "mode": "both",
+   "mix": false
+  },
+  {
+   "variant": "today",
+   "state": "Default",
+   "part": "cell",
+   "property": "box-shadow",
+   "token": "brand-border-primary-default",
+   "mode": "both",
+   "mix": false
+  },
+  {
+   "variant": "today",
+   "state": "Default",
+   "part": "cell",
+   "property": "color",
+   "token": "brand-text-primary-default",
+   "mode": "both",
+   "mix": false
+  },
+  {
+   "variant": "today",
+   "state": "Default",
+   "part": "day",
+   "property": "box-shadow",
+   "token": "brand-border-primary-default",
+   "mode": "both",
+   "mix": false
+  },
+  {
+   "variant": "today",
+   "state": "Default",
+   "part": "day",
+   "property": "color",
+   "token": "brand-text-primary-default",
+   "mode": "both",
+   "mix": false
+  },
+  {
+   "variant": "today",
+   "state": "Disabled",
+   "part": "day",
+   "property": "box-shadow",
+   "token": "semantics-disabled-border",
+   "mode": "both",
+   "mix": false
+  },
+  {
+   "variant": "today",
+   "state": "Disabled",
+   "part": "day",
+   "property": "color",
+   "token": "semantics-disabled-text",
    "mode": "both",
    "mix": false
   }

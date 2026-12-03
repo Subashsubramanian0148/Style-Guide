@@ -10,7 +10,8 @@ import { Empty, Slider } from "../../../packages/core/src/components/Primitives"
 import { Button } from "../../../packages/core/src/components/Button";
 import { Field, Input, InputWithIcon } from "../../../packages/core/src/components/Field";
 import { Select } from "../../../packages/core/src/components/FormControls";
-import { Spinner } from "../../../packages/core/src/components/Overlays";
+import { Spinner, Tooltip } from "../../../packages/core/src/components/Overlays";
+import { InlineMessage } from "../../../packages/core/src/components/Misc";
 import { LineChartCard } from "../../../packages/core/src/components/Chart";
 import { Calendar } from "../../../packages/core/src/components/Calendar";
 import { AppHeader, AppFooter, AccountMenu, type HeaderAccount, type HeaderUtility } from "../../../packages/core/src/components/Layout";
@@ -996,6 +997,131 @@ export function SlideoverAnatomy() {
 }
 
 /* ---------- Loading spinner ---------- */
+
+export function InlineMessageAnatomy() {
+  return (
+    <>
+      <MeasuredAnatomy
+        heading="Structure — icon & message text"
+        width={360}
+        maxScale={2}
+        marks={[
+          { kind: "gap", a: ".cds-inline-message__icon", b: ".cds-inline-message__text", axis: "x" },
+          { kind: "size", sel: ".cds-inline-message__icon", name: "Icon box" },
+          { kind: "outline", sel: ".cds-inline-message__text" },
+        ]}
+        layers={[
+          { node: "Inline message", cls: ".cds-inline-message", direction: "Horizontal", alignment: "Top left", spacing: "Gap core-space-1", sel: ".cds-inline-message" },
+          { node: "Icon", cls: ".cds-inline-message__icon", direction: "—", alignment: "Middle center", spacing: "core-size-icon-sm × body-md line", sel: ".cds-inline-message__icon" },
+          { node: "Text", cls: ".cds-inline-message__text", direction: "—", alignment: "Top left", spacing: "Wraps", sel: ".cds-inline-message__text" },
+        ]}
+        specs={(q) => [
+          pass("Text", "typography-body-md · font-weight-medium", q.type(".cds-inline-message")),
+          pass("Icon → text", "core-space-1", `${q.px(".cds-inline-message", "column-gap")}px`),
+          pass("Icon box", "core-size-icon-sm × body-md line-height", q.size(".cds-inline-message__icon")),
+          pass("Max width", "100% of container", getComputedStyle(q.el(".cds-inline-message")).maxWidth),
+        ]}
+        note="One size only (typography-body-md, 14px). Every value is a design-system token. Long text wraps under itself and the icon stays on the first line (400% zoom safe)."
+      >
+        <InlineMessage tone="error">Error - Input must also use error state</InlineMessage>
+      </MeasuredAnatomy>
+      <MeasuredAnatomy
+        heading="In context — under a field"
+        width={360}
+        maxScale={1.5}
+        marks={[
+          { kind: "gap", a: ".cds-input", b: ".cds-inline-message", axis: "y" },
+          { kind: "outline", sel: ".cds-inline-message" },
+        ]}
+        layers={[
+          { node: "Field", cls: ".cds-field", direction: "Vertical", alignment: "Top left", spacing: "—", sel: ".cds-field" },
+          { node: "Input (error state)", cls: ".cds-input", direction: "—", alignment: "—", spacing: "—", sel: ".cds-input" },
+          { node: "Inline message", cls: ".cds-inline-message", direction: "Horizontal", alignment: "Top left", spacing: "—", sel: ".cds-inline-message" },
+        ]}
+        specs={(q) => [
+          pass("Input → message", "core-space-2 (field gap)", `${q.px(".cds-field", "row-gap")}px`),
+        ]}
+        note="Error: set aria-invalid on the input and link the message with aria-describedby. Tones — Error (critical), Verification (highlight), Success, Info (neutral subtle), Warning — change only icon and color."
+      >
+        <div className="cds-field" style={{ display: "flex", flexDirection: "column" }}>
+          <label className="cds-label" htmlFor="im-anat">Routing number</label>
+          <Input id="im-anat" defaultValue="12345" aria-invalid aria-describedby="im-anat-msg" />
+          <InlineMessage id="im-anat-msg" tone="error">Enter a 9-digit routing number</InlineMessage>
+        </div>
+      </MeasuredAnatomy>
+    </>
+  );
+}
+
+export function InputLabelInfoAnatomy() {
+  const info = "Your 9-digit bank routing number, printed at the bottom left of a check.";
+  return (
+    <>
+      <MeasuredAnatomy
+        heading="Structure — label row, info icon, input & message"
+        width={360}
+        maxScale={1.5}
+        marks={[
+          { kind: "gap", a: ".cds-label", b: ".cds-label-info", axis: "x" },
+          { kind: "size", sel: ".cds-label-info", name: "Info icon" },
+          { kind: "gap", a: ".cds-label-row", b: ".cds-input", axis: "y" },
+          { kind: "gap", a: ".cds-input", b: ".cds-inline-message", axis: "y" },
+          { kind: "outline", sel: ".cds-label-row" },
+          { kind: "outline", sel: ".cds-inline-message" },
+        ]}
+        layers={[
+          { node: "Field", cls: ".cds-field", direction: "Vertical", alignment: "Top left", spacing: "Gap core-space-2", sel: ".cds-field" },
+          { node: "Label row", cls: ".cds-label-row", direction: "Horizontal", alignment: "Middle left", spacing: "Gap core-space-1", sel: ".cds-label-row" },
+          { node: "Label", cls: ".cds-label", direction: "—", alignment: "—", spacing: "—", sel: ".cds-label" },
+          { node: "Info icon (button)", cls: ".cds-label-info", direction: "—", alignment: "Middle center", spacing: "core-size-icon-sm", sel: ".cds-label-info" },
+          { node: "Input", cls: ".cds-input", direction: "—", alignment: "—", spacing: "—", sel: ".cds-input" },
+          { node: "Inline message (error)", cls: ".cds-inline-message", direction: "Horizontal", alignment: "Top left", spacing: "Gap core-space-1", sel: ".cds-inline-message" },
+        ]}
+        specs={(q) => [
+          pass("Label → info icon", "core-space-1", `${q.px(".cds-label-row", "column-gap")}px`),
+          pass("Info icon", "core-size-icon-sm", q.size(".cds-label-info")),
+          pass("Label row → input → message", "core-space-2", `${q.px(".cds-field", "row-gap")}px`),
+          pass("Label", "typography-label", q.type(".cds-label")),
+          pass("Error message", "typography-body-md · medium", q.type(".cds-inline-message")),
+        ]}
+        note="The info icon is a real button (focusable, aria-label “More info: <label>”); it sits outside the <label> so clicking it doesn’t focus the input. Error uses the Inline message component and sets aria-invalid on the input."
+      >
+        <Field label="Routing number" info={info} error="Enter a 9-digit routing number">{(p) => <Input {...p} defaultValue="12345" />}</Field>
+      </MeasuredAnatomy>
+      <MeasuredAnatomy
+        heading="Tooltip — shown on hover or keyboard focus of the info icon"
+        width={360}
+        maxScale={1.5}
+        marks={[
+          { kind: "outline", sel: ".cds-tooltip" },
+          { kind: "outline", sel: ".cds-label-info" },
+        ]}
+        layers={[
+          { node: "Tooltip", cls: ".cds-tooltip", direction: "—", alignment: "Top left", spacing: "Wraps · max-width core-tooltip-maxWidth", sel: ".cds-tooltip" },
+        ]}
+        specs={(q) => [
+          pass("Tooltip max width", "core-tooltip-maxWidth", getComputedStyle(q.el(".cds-tooltip")).maxWidth),
+          pass("Tooltip text", "wraps, never truncated", getComputedStyle(q.el(".cds-tooltip")).whiteSpace),
+        ]}
+        note="Opens on hover and on focus, closes on blur or mouse leave. Long info text wraps instead of being cut off."
+      >
+        <div style={{ paddingTop: 64 }}>
+          <div className="cds-field">
+            <div className="cds-label-row">
+              <label className="cds-label" htmlFor="lii-anat">Routing number</label>
+              <Tooltip label={info} open>
+                <button type="button" className="cds-label-info" aria-label="More info: Routing number">
+                  <i className="fa-solid fa-circle-info" aria-hidden="true" />
+                </button>
+              </Tooltip>
+            </div>
+            <Input id="lii-anat" placeholder="021000021" />
+          </div>
+        </div>
+      </MeasuredAnatomy>
+    </>
+  );
+}
 
 export function SpinnerAnatomy() {
   return (

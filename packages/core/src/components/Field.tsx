@@ -1,14 +1,18 @@
 import React, { useId } from "react";
+import { InlineMessage } from "./Misc";
+import { Tooltip } from "./Overlays";
 
 export interface FieldProps {
   label: string;
   hint?: string;
   error?: string;
+  /** Extra detail shown in a tooltip from an info icon beside the label. */
+  info?: string;
   required?: boolean;
   children: (fieldProps: { id: string; "aria-describedby"?: string; "aria-invalid"?: boolean; "aria-required"?: boolean }) => React.ReactNode;
 }
 
-export function Field({ label, hint, error, required, children }: FieldProps) {
+export function Field({ label, hint, error, info, required, children }: FieldProps) {
   const id = useId();
   const hintId = hint ? `${id}-hint` : undefined;
   const errorId = error ? `${id}-error` : undefined;
@@ -16,10 +20,19 @@ export function Field({ label, hint, error, required, children }: FieldProps) {
 
   return (
     <div className="cds-field">
-      <label className="cds-label" htmlFor={id}>
-        {label}
-        {required && <span className="cds-required-mark" aria-hidden="true"> *</span>}
-      </label>
+      <div className="cds-label-row">
+        <label className="cds-label" htmlFor={id}>
+          {label}
+          {required && <span className="cds-required-mark" aria-hidden="true"> *</span>}
+        </label>
+        {info && (
+          <Tooltip label={info}>
+            <button type="button" className="cds-label-info" aria-label={`More info: ${label}`}>
+              <i className="fa-solid fa-circle-info" aria-hidden="true" />
+            </button>
+          </Tooltip>
+        )}
+      </div>
       {children({
         id,
         "aria-describedby": describedBy,
@@ -30,7 +43,7 @@ export function Field({ label, hint, error, required, children }: FieldProps) {
         <span id={hintId} className="cds-hint">{hint}</span>
       )}
       {error && (
-        <span id={errorId} role="alert" className="cds-error-text">{error}</span>
+        <InlineMessage id={errorId} tone="error">{error}</InlineMessage>
       )}
     </div>
   );

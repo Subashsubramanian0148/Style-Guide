@@ -43,6 +43,7 @@ export const componentSections: NavSection[] = [
     links: [
       componentLink("alert", "Alert"),
       componentLink("empty", "Empty"),
+      componentLink("inline-message", "Inline message"),
       componentLink("spinner", "Spinner"),
       componentLink("toast", "Toast"),
     ],
@@ -57,6 +58,7 @@ export const componentSections: NavSection[] = [
       componentLink("input", "Input"),
       componentLink("input-icon", "Input (with icon)"),
       componentLink("input-group", "Input Group"),
+      componentLink("input-label-info", "Input with label info"),
       componentLink("payment-bank-fields", "Payment & Bank Fields"),
       componentLink("select", "Select"),
       componentLink("slider", "Slider"),

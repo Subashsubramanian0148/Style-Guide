@@ -1,7 +1,7 @@
 import React from "react";
 import { Preview } from "../Preview";
 import { DocsSection, DocsSectionList } from "../DocsSection";
-import { Alert } from "../../../../packages/core/src/components/Misc";
+import { Alert, InlineMessage } from "../../../../packages/core/src/components/Misc";
 import { Toast, Spinner } from "../../../../packages/core/src/components/Overlays";
 import { Empty } from "../../../../packages/core/src/components/Primitives";
 import { Button } from "../../../../packages/core/src/components/Button";
@@ -9,7 +9,7 @@ import { AnatomySection } from "../AnatomySection";
 import { AlertAnatomyFull } from "../LegacyAnatomyTables";
 import { ToastAnatomy } from "../ToastAnatomy";
 import { EmptyAnatomy } from "../SectionAnatomies";
-import { SpinnerAnatomy } from "../SectionAnatomies";
+import { SpinnerAnatomy, InlineMessageAnatomy } from "../SectionAnatomies";
 
 export default function Feedback({ embedded = false }: { embedded?: boolean }) {
   const [dismissed, setDismissed] = React.useState<Set<string>>(new Set());
@@ -63,6 +63,33 @@ export default function Feedback({ embedded = false }: { embedded?: boolean }) {
                 )}
                 </div>
               </Preview>
+            }
+          />
+        </div>
+      ),
+    },
+    {
+      id: "06",
+      anchorId: "inline-message",
+      title: "Inline Message",
+      content: (
+        <div className="site-panel site-panel--flush site-panel--demo">
+          <AnatomySection
+            anatomy={<InlineMessageAnatomy />}
+            demo={
+          <Preview showModeToggle>
+              <div style={{ display: "flex", flexDirection: "column", gap: 16, width: "100%" }}>
+                {([
+                  ["error", "Error - Input must also use error state"],
+                  ["verification", "Verification - Input state"],
+                  ["success", "Success - Input state"],
+                  ["info", "Info - Helpful context for the field"],
+                  ["warning", "Warning - Check this value before continuing"],
+                ] as const).map(([tone, text]) => (
+                  <InlineMessage key={tone} tone={tone}>{text}</InlineMessage>
+                ))}
+              </div>
+            </Preview>
             }
           />
         </div>

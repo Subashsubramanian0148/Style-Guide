@@ -137,6 +137,35 @@ export function Alert({ tone = "info", title, children, onDismiss }: { tone?: Al
   );
 }
 
+export type InlineMessageTone = "error" | "verification" | "success" | "info" | "warning";
+
+const INLINE_MESSAGE_ICON: Record<InlineMessageTone, string> = {
+  error: "fa-solid fa-triangle-exclamation",
+  verification: "fa-solid fa-spinner fa-spin-pulse",
+  success: "fa-solid fa-circle-check",
+  info: "fa-solid fa-circle-info",
+  warning: "fa-solid fa-triangle-exclamation",
+};
+
+/**
+ * One-line status text with a leading icon, shown under or beside a field
+ * (validation, verification in progress, success, info, warning).
+ * An error message must be paired with the input's own error state.
+ * One size only (14px) — smaller text is an accessibility-review risk.
+ */
+export function InlineMessage({ tone = "info", id, children }: { tone?: InlineMessageTone; id?: string; children: React.ReactNode }) {
+  return (
+    <span
+      id={id}
+      className={`cds-inline-message cds-inline-message--${tone}`}
+      role={tone === "error" ? "alert" : "status"}
+    >
+      <i className={`cds-inline-message__icon ${INLINE_MESSAGE_ICON[tone]}`} aria-hidden="true" />
+      <span className="cds-inline-message__text">{children}</span>
+    </span>
+  );
+}
+
 export interface SwitchProps {
   label?: string;
   checked: boolean;
